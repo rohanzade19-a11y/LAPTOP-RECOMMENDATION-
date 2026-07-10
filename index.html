@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LaptopGenie AI – Find Your Perfect Laptop</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- IBM watsonx Orchestrate Embedded Chat Widget -->
+  <script>
+    window.wxOConfiguration = {
+      orchestrationID: "9b1b5af1ee31453ca3ac496e0f767a80_1f2929a8-c066-488d-be67-089f52cde57d",
+      hostURL: "https://eu-de.watson-orchestrate.cloud.ibm.com",
+      rootElementID: "root",
+      deploymentPlatform: "ibmcloud",
+      crn: "crn:v1:bluemix:public:watsonx-orchestrate:eu-de:a/9b1b5af1ee31453ca3ac496e0f767a80:1f2929a8-c066-488d-be67-089f52cde57d::",
+      chatOptions: {
+        agentId: "d411bf0b-bb3c-4f0b-9a70-31ab240027f0",
+        agentEnvironmentId: "c59dd75c-587d-488a-a328-8412f969a6d5"
+      }
+    };
+    setTimeout(function () {
+      const script = document.createElement('script');
+      script.src = `${window.wxOConfiguration.hostURL}/wxochat/wxoLoader.js?embed=true`;
+      script.addEventListener('load', function () {
+        wxoLoader.init();
+      });
+      document.head.appendChild(script);
+    }, 0);
+  </script>
+</head>
+<body>
+
+  <!-- Loading Screen -->
+  <div id="loading-screen">
+    <div class="loader-inner">
+      <div class="loader-logo">LaptopGenie <span>AI</span></div>
+      <div class="loader-bar"><div class="loader-fill"></div></div>
+      <p>Initialising AI Engine…</p>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast-container"></div>
+
+  <!-- Scroll To Top -->
+  <button id="scroll-top" aria-label="Scroll to top">&#8679;</button>
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside id="sidebar">
+    <div class="sidebar-logo">
+      <span class="logo-icon">&#9670;</span>
+      <span>LaptopGenie <em>AI</em></span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#home"          class="nav-item active"   data-section="home">        <i class="ic">&#8962;</i> Home</a>
+      <a href="#explore"       class="nav-item"          data-section="explore">     <i class="ic">&#128269;</i> Explore Laptops</a>
+      <a href="#compare"       class="nav-item"          data-section="compare">     <i class="ic">&#9878;</i> Compare Laptops</a>
+      <a href="#ai-assistant"  class="nav-item"          data-section="ai-assistant"><i class="ic">&#129302;</i> AI Assistant</a>
+      <a href="#buying-guide"  class="nav-item"          data-section="buying-guide"><i class="ic">&#128218;</i> Buying Guide</a>
+      <a href="#budget"        class="nav-item"          data-section="budget">      <i class="ic">&#128176;</i> Budget Planner</a>
+      <a href="#saved"         class="nav-item"          data-section="saved">       <i class="ic">&#9825;</i> Saved Laptops</a>
+      <a href="#settings"      class="nav-item"          data-section="settings">    <i class="ic">&#9881;</i> Settings</a>
+    </nav>
+    <div class="sidebar-footer">v2.0 · Powered by IBM watsonx</div>
+  </aside>
+
+  <!-- Sidebar overlay (mobile) -->
+  <div id="sidebar-overlay"></div>
+
+  <!-- ===== MAIN WRAPPER ===== -->
+  <div id="main-wrapper">
+
+    <!-- ===== TOP NAV ===== -->
+    <header id="topnav">
+      <button id="menu-toggle" aria-label="Toggle sidebar">&#9776;</button>
+      <div class="topnav-logo">LaptopGenie <span>AI</span></div>
+      <div class="topnav-search">
+        <input type="text" id="search-input" placeholder="Search laptops, brands, specs…" />
+        <button id="search-btn">&#128269;</button>
+      </div>
+      <div class="topnav-actions">
+        <button id="theme-toggle" title="Toggle theme">&#9790;</button>
+        <button class="icon-btn" id="notif-btn" title="Notifications">&#128276;<span class="badge">3</span></button>
+        <div class="user-avatar" title="User Profile">U</div>
+      </div>
+    </header>
+
+    <!-- Search Results Dropdown -->
+    <div id="search-results"></div>
+
+    <!-- ===== PAGE CONTENT ===== -->
+    <main id="content">
+
+      <!-- ===== HERO ===== -->
+      <section id="home" class="section hero-section">
+        <div class="hero-bg-orbs">
+          <div class="orb orb1"></div>
+          <div class="orb orb2"></div>
+          <div class="orb orb3"></div>
+        </div>
+        <div class="hero-content reveal">
+          <div class="hero-badge">&#129302; AI-Powered Recommendations</div>
+          <h1 class="hero-title">Find Your Perfect<br /><span class="gradient-text">Laptop with AI</span></h1>
+          <p class="hero-sub">Get personalised laptop recommendations based on your budget, profession, and performance needs using <strong>IBM watsonx Orchestrate</strong>.</p>
+          <div class="hero-btns">
+            <a href="#ai-assistant" class="btn btn-primary">&#129302; Find My Laptop</a>
+            <a href="#explore"      class="btn btn-outline">&#128269; Explore Laptops</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat"><span class="counter" data-target="1200">0</span>+<br /><small>Laptops Indexed</small></div>
+            <div class="stat"><span class="counter" data-target="48000">0</span>+<br /><small>Happy Users</small></div>
+            <div class="stat"><span class="counter" data-target="99">0</span>%<br /><small>Accuracy Rate</small></div>
+          </div>
+        </div>
+        <div class="hero-visual reveal">
+          <div class="laptop-mockup">
+            <div class="laptop-screen">
+              <div class="screen-content">
+                <div class="screen-line"></div>
+                <div class="screen-line short"></div>
+                <div class="screen-line"></div>
+                <div class="screen-line short"></div>
+                <div class="screen-chip">AI</div>
+              </div>
+            </div>
+            <div class="laptop-base"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== FEATURED CATEGORIES ===== -->
+      <section id="explore" class="section">
+        <div class="section-header reveal">
+          <h2>Featured <span class="gradient-text">Categories</span></h2>
+          <p>Browse by use case and find the best laptop for your needs.</p>
+        </div>
+        <div class="card-grid" id="categories-grid">
+          <!-- Injected by JS -->
+        </div>
+      </section>
+
+      <!-- ===== TRENDING LAPTOPS ===== -->
+      <section class="section">
+        <div class="section-header reveal">
+          <h2>Trending <span class="gradient-text">Laptops</span></h2>
+          <p>Most popular picks curated by our AI engine.</p>
+        </div>
+        <div class="laptop-grid" id="trending-grid">
+          <!-- Injected by JS -->
+        </div>
+      </section>
+
+      <!-- ===== AI ASSISTANT ===== -->
+      <section id="ai-assistant" class="section">
+        <div class="section-header reveal">
+          <h2>AI <span class="gradient-text">Assistant</span></h2>
+          <p>Ask anything about laptops — powered by IBM watsonx Orchestrate.</p>
+        </div>
+        <div class="ai-wrapper reveal">
+          <!-- Quick Prompt Cards -->
+          <div class="prompt-cards" id="prompt-cards">
+            <!-- Injected by JS -->
+          </div>
+          <!-- IBM watsonx Orchestrate Embedded Chat Widget -->
+          <div class="chat-widget-container glass-card">
+            <div class="chat-widget-header">
+              <span class="pulse-dot"></span>
+              <strong>LaptopGenie AI</strong>
+              <small>Powered by IBM watsonx Orchestrate</small>
+            </div>
+            <div id="root"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== BUYING GUIDE ===== -->
+      <section id="buying-guide" class="section">
+        <div class="section-header reveal">
+          <h2>Laptop <span class="gradient-text">Buying Guide</span></h2>
+          <p>Everything you need to know before buying your next laptop.</p>
+        </div>
+        <div class="guide-grid" id="guide-grid">
+          <!-- Injected by JS -->
+        </div>
+      </section>
+
+      <!-- ===== BUDGET PLANNER ===== -->
+      <section id="budget" class="section">
+        <div class="section-header reveal">
+          <h2>Budget <span class="gradient-text">Planner</span></h2>
+          <p>Know how much you need to spend based on your requirements.</p>
+        </div>
+        <div class="budget-grid" id="budget-grid">
+          <!-- Injected by JS -->
+        </div>
+      </section>
+
+      <!-- ===== COMPARISON DASHBOARD ===== -->
+      <section id="compare" class="section">
+        <div class="section-header reveal">
+          <h2>Comparison <span class="gradient-text">Dashboard</span></h2>
+          <p>Compare laptops side-by-side to make the smartest choice.</p>
+        </div>
+        <div class="compare-tabs">
+          <button class="tab-btn active" data-tab="recent">Recently Compared</button>
+          <button class="tab-btn" data-tab="saved">Saved Laptops</button>
+          <button class="tab-btn" data-tab="wishlist">Wishlist</button>
+          <button class="tab-btn" data-tab="toprated">Top Rated</button>
+          <button class="tab-btn" data-tab="latest">Latest Releases</button>
+        </div>
+        <div class="compare-content" id="compare-content">
+          <!-- Injected by JS -->
+        </div>
+      </section>
+
+      <!-- ===== BRAND SHOWCASE ===== -->
+      <section class="section">
+        <div class="section-header reveal">
+          <h2>Popular <span class="gradient-text">Brands</span></h2>
+          <p>Explore laptops from the world's leading manufacturers.</p>
+        </div>
+        <div class="brand-grid" id="brand-grid">
+          <!-- Injected by JS -->
+        </div>
+      </section>
+
+      <!-- ===== ACCESSORIES ===== -->
+      <section class="section">
+        <div class="section-header reveal">
+          <h2>Recommended <span class="gradient-text">Accessories</span></h2>
+          <p>Complete your setup with these must-have accessories.</p>
+        </div>
+        <div class="card-grid" id="accessories-grid">
+          <!-- Injected by JS -->
+        </div>
+      </section>
+
+      <!-- ===== SAVED / WISHLIST ===== -->
+      <section id="saved" class="section">
+        <div class="section-header reveal">
+          <h2>Saved <span class="gradient-text">Laptops</span></h2>
+          <p>Your personal collection of bookmarked laptops.</p>
+        </div>
+        <div id="saved-grid" class="laptop-grid">
+          <div class="empty-state glass-card">
+            <p>&#9825; No saved laptops yet. Click the heart icon on any laptop card to save it here.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SETTINGS ===== -->
+      <section id="settings" class="section">
+        <div class="section-header reveal">
+          <h2>App <span class="gradient-text">Settings</span></h2>
+          <p>Customise your LaptopGenie AI experience.</p>
+        </div>
+        <div class="settings-grid">
+          <div class="glass-card settings-card reveal">
+            <h3>Appearance</h3>
+            <div class="setting-row">
+              <span>Theme</span>
+              <div class="toggle-group">
+                <button class="tog-btn active" id="set-dark">Dark</button>
+                <button class="tog-btn" id="set-light">Light</button>
+              </div>
+            </div>
+            <div class="setting-row">
+              <span>Animations</span>
+              <label class="switch"><input type="checkbox" checked id="anim-toggle" /><span class="slider"></span></label>
+            </div>
+          </div>
+          <div class="glass-card settings-card reveal">
+            <h3>Preferences</h3>
+            <div class="setting-row">
+              <span>Currency</span>
+              <select class="sel-input" id="currency-select">
+                <option value="₹">INR (₹)</option>
+                <option value="$">USD ($)</option>
+                <option value="€">EUR (€)</option>
+                <option value="£">GBP (£)</option>
+              </select>
+            </div>
+            <div class="setting-row">
+              <span>Notifications</span>
+              <label class="switch"><input type="checkbox" checked /><span class="slider"></span></label>
+            </div>
+          </div>
+          <div class="glass-card settings-card reveal">
+            <h3>Data & Privacy</h3>
+            <div class="setting-row"><span>Clear Saved Laptops</span><button class="btn btn-sm btn-outline" id="clear-saved">Clear</button></div>
+            <div class="setting-row"><span>Reset Settings</span><button class="btn btn-sm btn-outline" id="reset-settings">Reset</button></div>
+          </div>
+        </div>
+      </section>
+
+    </main><!-- /content -->
+
+    <!-- ===== FOOTER ===== -->
+    <footer id="footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="footer-logo">LaptopGenie <span>AI</span></div>
+          <p>Your AI-powered laptop recommendation engine, built on IBM watsonx Orchestrate.</p>
+          <div class="social-icons">
+            <a href="#" class="social-icon" title="Twitter">&#120143;</a>
+            <a href="#" class="social-icon" title="GitHub">&#9419;</a>
+            <a href="#" class="social-icon" title="LinkedIn">&#8203;in</a>
+            <a href="#" class="social-icon" title="YouTube">&#9654;</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="#home">Home</a>
+          <a href="#explore">Explore Laptops</a>
+          <a href="#ai-assistant">AI Assistant</a>
+          <a href="#buying-guide">Buying Guide</a>
+          <a href="#budget">Budget Planner</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="#">About LaptopGenie AI</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms &amp; Conditions</a>
+          <a href="#">Contact Us</a>
+          <a href="#">FAQ</a>
+        </div>
+        <div class="footer-col">
+          <h4>Technology</h4>
+          <a href="https://www.ibm.com/products/watsonx-orchestrate" target="_blank" rel="noopener">IBM watsonx Orchestrate</a>
+          <a href="#">API Documentation</a>
+          <a href="#">Open Source</a>
+          <a href="#">Changelog</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 LaptopGenie AI. All rights reserved.</span>
+        <span>Made with IBM watsonx Orchestrate</span>
+      </div>
+    </footer>
+
+  </div><!-- /main-wrapper -->
+
+  <script src="script.js"></script>
+</body>
+</html>
